@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { logServer } from "@/lib/log";
 
 const examples = [
   {
@@ -33,9 +34,18 @@ const examples = [
       "Shell renders on the server, data loads in the browser via useEffect + fetch.",
     color: "border-orange-200 dark:border-orange-900",
   },
+  {
+    href: "/revalidate",
+    title: "Revalidate",
+    subtitle: "SSR + Client interactivity",
+    description:
+      "Cached server data invalidated on-demand via a client button + Server Action.",
+    color: "border-teal-200 dark:border-teal-900",
+  },
 ];
 
 export default function Home() {
+  logServer("page.tsx /", "home router");
   return (
     <div className="space-y-8">
       <header className="space-y-2">
@@ -47,11 +57,12 @@ export default function Home() {
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {examples.map((example) => (
           <Link
             key={example.href}
             href={example.href}
+            prefetch={false}
             className={`rounded-xl border bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:bg-zinc-950 ${example.color}`}
           >
             <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">

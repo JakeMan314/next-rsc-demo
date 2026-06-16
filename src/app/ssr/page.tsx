@@ -1,10 +1,11 @@
 import { DemoPanel } from "@/components/DemoPanel";
 import { fetchServerTime } from "@/lib/demo-data";
+import { logServer } from "@/lib/log";
 
 export const dynamic = "force-dynamic";
 
 export default async function SsrPage() {
-  console.log("SsrPage");
+  logServer("page.tsx /ssr", "force-dynamic");
   const data = await fetchServerTime("SSR — rendered per request", {
     cache: "no-store",
   });

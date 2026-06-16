@@ -6,6 +6,7 @@ const links = [
   { href: "/ssr", label: "SSR" },
   { href: "/isr", label: "ISR" },
   { href: "/csr", label: "CSR" },
+  { href: "/revalidate", label: "Revalidate" },
 ];
 
 export function Nav() {
@@ -20,6 +21,7 @@ export function Nav() {
             <li key={link.href}>
               <Link
                 href={link.href}
+                prefetch={false}
                 className="text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 {link.label}

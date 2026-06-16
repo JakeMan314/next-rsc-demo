@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { logClient } from "@/lib/log";
 
 type TimePayload = {
   renderedAt: string;
@@ -9,16 +10,20 @@ type TimePayload = {
 };
 
 export function CsrDemo() {
+  logClient("CsrDemo", "render");
+
   const [data, setData] = useState<TimePayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [mountedAt, setMountedAt] = useState<string | null>(null);
 
   useEffect(() => {
+    logClient("CsrDemo", "useEffect mount → fetch /api/time");
     setMountedAt(new Date().toISOString());
 
     fetch("/api/time")
       .then((res) => res.json())
       .then((json: TimePayload) => {
+        logClient("CsrDemo", "fetch resolved");
         setData(json);
         setLoading(false);
       });

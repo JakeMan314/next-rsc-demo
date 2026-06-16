@@ -1,9 +1,11 @@
 import { DemoPanel } from "@/components/DemoPanel";
 import { fetchServerTime } from "@/lib/demo-data";
+import { logServer } from "@/lib/log";
 
 export const revalidate = 30;
 
 export default async function IsrPage() {
+  logServer("page.tsx /isr", "revalidate=30");
   const data = await fetchServerTime("ISR — cached, revalidates every 30s", {
     next: { revalidate: 30 },
   });

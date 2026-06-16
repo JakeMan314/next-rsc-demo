@@ -11,6 +11,7 @@ A small App Router app demonstrating **RSC**, **SSR**, **ISR**, and **CSR**.
 | `/ssr` | SSR | Values change on every refresh |
 | `/isr` | ISR | Values cached for 30s, then revalidated |
 | `/csr` | CSR | Loading state → client fetch via `/api/time` |
+| `/revalidate` | SSR + Client | Cached data + button calls `updateTag()` via Server Action |
 
 ## Run
 
@@ -36,3 +37,5 @@ npm start
 - `src/app/isr/page.tsx` — `revalidate = 30`
 - `src/app/csr/page.tsx` + `src/components/CsrDemo.tsx` — `'use client'`
 - `src/app/api/time/route.ts` — API for client fetch
+- `src/app/revalidate/page.tsx` + `actions.ts` — on-demand cache invalidation
+- `src/lib/cached-data.ts` — `unstable_cache` with tags

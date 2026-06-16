@@ -1,7 +1,9 @@
 import { DemoPanel } from "@/components/DemoPanel";
 import { getServerTime } from "@/lib/demo-data";
+import { logServer } from "@/lib/log";
 
 export default function RscPage() {
+  logServer("page.tsx /rsc");
   const data = getServerTime("React Server Component (default)");
 
   return (
